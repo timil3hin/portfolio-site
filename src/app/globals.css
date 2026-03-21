@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+}
+
+@layer base {
+  html {
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer base {
+  html {
+    @apply text-foreground bg-background;
+  }
+}
+
+@layer base {
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+}
+
+@layer base {
+  html {
+    @apply subpixel-antialiased;
+  }
+}
+
+@layer base {
+  html {
+    @apply text-base leading-normal tracking-normal;
+  }
+}
