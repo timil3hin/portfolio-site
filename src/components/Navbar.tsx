@@ -1,6 +1,6 @@
 import { HIRE_MAILTO, WHATSAPP_CHAT_URL } from '../siteConfig'
 
-const ACTIVE_LABELS = {
+const ACTIVE_LABELS: Record<string, string> = {
   home: 'Home',
   about: 'About',
   services: 'Services',
@@ -67,7 +67,11 @@ function HireIcon() {
   )
 }
 
-export function Navbar({ activeId }) {
+interface NavbarProps {
+  activeId: string
+}
+
+export function Navbar({ activeId }: NavbarProps) {
   const currentId = ACTIVE_LABELS[activeId] ? activeId : 'home'
   const currentLabel = ACTIVE_LABELS[currentId]
 

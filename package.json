@@ -12,18 +12,16 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
-    "@tailwindcss/vite": "^4.2.2",
     "@types/node": "^25.5.0",
     "eslint": "^9.39.4",
     "gh-pages": "^6.3.0",
     "globals": "^17.4.0",
-    "tailwindcss": "^4.2.2",
-    "vite": "^8.0.1"
+    "tailwindcss": "^4.2.2"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.8",
-    "@sanity/client": "^7.20.0",
-    "@sanity/image-url": "^2.0.3",
+    "@supabase/ssr": "^0.9.0",
+    "@supabase/supabase-js": "^2.99.3",
     "@tanstack/react-query": "^5.94.4",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",

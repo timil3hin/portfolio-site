@@ -1,31 +1,28 @@
-import { sanityClient } from './sanity'
+import { createClient } from './supabase/server'
 
 export const getSiteConfig = async () => {
-  const config = await sanityClient.fetch(`*[_type == "siteConfig"][0]`)
+  const supabase = await createClient()
+  const { data: config } = await supabase
+    .from('site_config')
+    .select('*')
+    .single()
   return config
 }
 
 export const getProjects = async () => {
-  const projects = await sanityClient.fetch(
-    `*[_type == "project"] | order(orderRank) {
-      title,
-      description,
-      image,
-      technologies,
-      liveUrl,
-      githubUrl
-    }`
-  )
+  const supabase = await createClient()
+  const { data: projects } = await supabase
+    .from('projects')
+    .select('*')
+    .order('order_rank')
   return projects
 }
 
 export const getSkills = async () => {
-  const skills = await sanityClient.fetch(
-    `*[_type == "skill"] | order(orderRank) {
-      name,
-      icon,
-      level
-    }`
-  )
+  const supabase = await createClient()
+  const { data: skills } = await supabase
+    .from('skills')
+    .select('*')
+    .order('order_rank')
   return skills
 }

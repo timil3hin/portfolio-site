@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const SECTION_IDS = [
+const SECTION_IDS: string[] = [
   'home',
   'about',
   'services',
@@ -12,11 +12,13 @@ const SECTION_IDS = [
   'contact',
 ]
 
-export function useActiveSection() {
-  const [activeId, setActiveId] = useState('home')
+export function useActiveSection(): string {
+  const [activeId, setActiveId] = useState<string>('home')
 
   useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean)
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    )
     if (!elements.length) return
 
     const onScroll = () => {
@@ -32,7 +34,7 @@ export function useActiveSection() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
         if (visible[0]?.target?.id) setActiveId(visible[0].target.id)
       },
-      { rootMargin: '-40% 0px -45% 0px', threshold: [0, 0.15, 0.35, 0.55] },
+      { rootMargin: '-40% 0px -45% 0px', threshold: [0, 0.15, 0.35, 0.55] }
     )
 
     for (const el of elements) observer.observe(el)
